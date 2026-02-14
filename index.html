@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day 💛</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        /* Common page styles */
+        .page {
+            text-align: center;
+            color: white;
+            animation: fadeIn 1s ease-in;
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .page p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .page-btn {
+            background: white;
+            color: #f5576c;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .page-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Final page with memories */
+        .main-content {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        .memory-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .memory-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .memory-card h2 {
+            color: #f5576c;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .memory-card .date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .memory-card p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Image styling - CUSTOMIZE THESE */
+        .memory-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f5576c;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 15s infinite;
+            opacity: 0.6;
+        }
+
+        .final-message {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-top: 30px;
+        }
+
+        .final-message h2 {
+            color: #f5576c;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .final-message p {
+            color: #333;
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+
+        .final-message-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15px;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: none;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        .music-control.playing {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page h1 {
+                font-size: 2rem;
+            }
+
+            .memory-card {
+                padding: 25px;
+            }
+
+            .final-message {
+                padding: 30px;
+            }
+
+            .final-message h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <!-- ============================================ -->
+        <!-- PAGE 1: CUSTOMIZE THIS - Initial Screen -->
+        <!-- ============================================ -->
+        <div class="page active" id="page1">
+            <h1>💛 To My Best Friend 💛</h1>
+            <p>Before we dive into the memories...<br>I just want you to know how grateful I am for you.</p>
+            <button class="page-btn" onclick="goToPage(2)">Open Your Heart</button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- PAGE 2: CUSTOMIZE THIS - First Transition -->
+        <!-- ============================================ -->
+        <div class="page" id="page2">
+            <h1>🌟 You Are Amazing 🌟</h1>
+            <p>Through all the ups and downs, late-night talks, and endless laughter...<br>You've been there. Always.</p>
+            <button class="page-btn" onclick="goToPage(3)">Keep Going</button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- PAGE 3: CUSTOMIZE THIS - Second Transition -->
+        <!-- ============================================ -->
+        <div class="page" id="page3">
+            <h1>✨ Best Friend Goals ✨</h1>
+            <p>People search their whole lives for a friendship like ours.<br>I'm lucky I found mine in you.</p>
+            <button class="page-btn" onclick="goToPage(4)">Almost There...</button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- PAGE 4: CUSTOMIZE THIS - Third Transition -->
+        <!-- ============================================ -->
+        <div class="page" id="page4">
+            <h1>💕 Here's To Us 💕</h1>
+            <p>Let me show you why you're the best friend anyone could ask for...</p>
+            <button class="page-btn" onclick="showMemories()">See Our Memories</button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- FINAL PAGE: MEMORIES & MESSAGE -->
+        <!-- ============================================ -->
+        <div class="main-content" id="mainContent">
+            
+            <!-- ============================================ -->
+            <!-- MEMORY 1 - CUSTOMIZE EVERYTHING HERE -->
+            <!-- ============================================ -->
+            <div class="memory-card">
+                <h2>When We First Met</h2>
+                <div class="date">The start of something special</div>
+                
+                <!-- TO ADD YOUR IMAGE: Upload a file named "memory1.jpg" -->
+                <!-- OR change "memory1.jpg" to your actual filename -->
+                <img src="memory1.jpg" alt="Our first memory" class="memory-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="image-placeholder" style="display: none;">📸 Add your photo: memory1.jpg</div>
+                
+                <!-- CHANGE THIS TEXT TO YOUR OWN STORY -->
+                <p>I remember the day we became friends like it was yesterday. You made me laugh so hard I almost cried, and I knew right then that you were going to be someone special in my life. Little did I know you'd become my person.</p>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- MEMORY 2 - CUSTOMIZE EVERYTHING HERE -->
+            <!-- ============================================ -->
+            <div class="memory-card">
+                <h2>Adventures & Shenanigans</h2>
+                <div class="date">Creating chaos together</div>
+                
+                <!-- TO ADD YOUR IMAGE: Upload a file named "memory2.jpg" -->
+                <img src="memory2.jpg" alt="Our adventures" class="memory-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="image-placeholder" style="display: none;">📸 Add your photo: memory2.jpg</div>
+                
+                <!-- CHANGE THIS TEXT TO YOUR OWN STORY -->
+                <p>From random road trips to 3 AM food runs, you've been my partner in crime. We've laughed until we couldn't breathe, made questionable decisions, and created the best memories. Here's to all the adventures we've had and the many more to come!</p>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- MEMORY 3 - CUSTOMIZE EVERYTHING HERE -->
+            <!-- ============================================ -->
+            <div class="memory-card">
+                <h2>Always There For Me</h2>
+                <div class="date">Through thick and thin</div>
+                
+                <!-- TO ADD YOUR IMAGE: Upload a file named "memory3.jpg" -->
+                <img src="memory3.jpg" alt="Support and love" class="memory-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="image-placeholder" style="display: none;">📸 Add your photo: memory3.jpg</div>
+                
+                <!-- CHANGE THIS TEXT TO YOUR OWN STORY -->
+                <p>You've seen me at my worst and loved me anyway. You've celebrated my wins like they were your own and held me through my losses. Thank you for being my shoulder to cry on, my cheerleader, and my voice of reason when I needed it most.</p>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- FINAL MESSAGE - CUSTOMIZE EVERYTHING HERE -->
+            <!-- ============================================ -->
+            <div class="final-message">
+                <h2>Happy Valentine's Day, Bestie! 💛</h2>
+                
+                <!-- TO ADD YOUR IMAGE: Upload a file named "final-photo.jpg" -->
+                <img src="final-photo.jpg" alt="Us" class="final-message-image" onerror="this.style.display='none';">
+                
+                <!-- CHANGE ALL THIS TEXT TO YOUR OWN MESSAGE -->
+                <p>Thank you for being the most incredible best friend. You make my life brighter, my days funnier, and my world so much better just by being in it.</p>
+                
+                <p style="margin-top: 20px;">You're not just my best friend – you're my chosen family. Here's to more inside jokes, more adventures, and more years of friendship that people are jealous of.</p>
+                
+                <p style="margin-top: 30px; font-size: 1.1rem; color: #f5576c;">
+                    Love you forever,<br>
+                    <!-- CHANGE "Your Best Friend" TO YOUR ACTUAL NAME -->
+                    <strong>Your Best Friend</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Control Button -->
+    <div class="music-control" id="musicControl">
+        <span id="musicIcon">🎵</span>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MUSIC - ADD YOUR MUSIC FILE HERE -->
+    <!-- ============================================ -->
+    <!-- Upload your music file and change "your-music.mp3" to your actual filename -->
+    <audio id="bgMusic" loop>
+        <source src="your-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💛'; // Yellow heart for friendship
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('hearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+        }
+
+        // Create initial hearts
+        for (let i = 0; i < 15; i++) {
+            createHeart();
+        }
+
+        // Continue creating hearts
+        setInterval(createHeart, 2000);
+
+        // Page navigation
+        function goToPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the target page
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Show final memories page
+        function showMemories() {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show main content
+            document.getElementById('mainContent').classList.add('active');
+            
+            // Show music control
+            document.getElementById('musicControl').style.display = 'flex';
+            
+            // Try to auto-play music
+            const bgMusic = document.getElementById('bgMusic');
+            bgMusic.play().then(() => {
+                musicPlaying = true;
+                document.getElementById('musicControl').classList.add('playing');
+            }).catch(() => {
+                console.log('Autoplay blocked. Click the music button to play.');
+            });
+
+            // Animate cards on scroll
+            observeCards();
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Music control
+        let musicPlaying = false;
+        const musicControl = document.getElementById('musicControl');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+
+        musicControl.addEventListener('click', () => {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicIcon.textContent = '🔇';
+                musicControl.classList.remove('playing');
+                musicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicIcon.textContent = '🎵';
+                musicControl.classList.add('playing');
+                musicPlaying = true;
+            }
+        });
+
+        // Animate cards as they come into view
+        function observeCards() {
+            const cards = document.querySelectorAll('.memory-card, .final-message');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        }
+    </script>
+</body>
+</html>
